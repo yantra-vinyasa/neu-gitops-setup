@@ -1,0 +1,58 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: cluster-config-applicationset
+  namespace: openshift-gitops
+spec:
+  generators:
+  - list:
+      elements:
+      - cluster: local
+        values:
+          name: alertmanager-config
+          path: components/configs/alertmanager-config/overlays/dev
+          namespace: openshift-monitoring
+      - cluster: local
+        values:
+          name: etcd-backup
+          path: components/configs/etcd-backup/overlays/dev
+          namespace: etcd-backup
+      - cluster: local
+        values:
+          name: infra-nodes
+          path: components/configs/infra-nodes/overlays/dev
+          namespace: default
+      - cluster: local
+        values:
+          name: openshift-debug
+          path: components/configs/openshift-debug/overlays/dev
+          namespace: openshift-debug
+      - cluster: local
+        values:
+          name: pacman
+          path: components/configs/pacman/overlays/dev
+          namespace: pacman
+      - cluster: local
+        values:
+          name: timeout-ds
+          path: components/configs/timeout-ds/overlays/dev
+          namespace: timeout-ds
+  template:
+    metadata:
+      name: '{{values.name}}'
+      namespace: openshift-gitops
+    spec:
+      project: cluster-config
+      source:
+        repoURL: https://github.com/yantra-vinyasa/neu-gitops-setup.git
+        targetRevision: main
+        path: '{{values.path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{values.namespace}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+        - CreateNamespace=true
