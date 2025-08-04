@@ -9,6 +9,16 @@ spec:
       elements:
       - cluster: local
         values:
+          name: apiserver
+          path: components/configs/apiserver/overlays/dev
+          namespace: openshift-config
+      - cluster: local
+        values:
+          name: image-registry
+          path: components/configs/image-registry/overlays/dev
+          namespace: openshift-image-registry
+      - cluster: local
+        values:
           name: alertmanager-config
           path: components/configs/alertmanager-config/overlays/dev
           namespace: openshift-monitoring

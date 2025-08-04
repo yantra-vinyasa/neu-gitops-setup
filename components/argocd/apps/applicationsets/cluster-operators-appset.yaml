@@ -9,11 +9,6 @@ spec:
       elements:
       - cluster: local
         values:
-          name: apiserver
-          path: components/main-operators/apiserver/overlays/dev
-          namespace: openshift-config
-      - cluster: local
-        values:
           name: external-secrets-operator
           path: components/main-operators/external-secrets-operator/overlays/dev
           namespace: external-secrets
@@ -27,11 +22,6 @@ spec:
           name: gitops-operator
           path: components/main-operators/gitops-operator/overlays/dev
           namespace: openshift-gitops
-      - cluster: local
-        values:
-          name: image-registry
-          path: components/main-operators/image-registry/overlays/dev
-          namespace: openshift-image-registry
       - cluster: local
         values:
           name: local-storage-operator
